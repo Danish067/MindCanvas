@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/* The map fills the screen; the panels are dark glass floating over it. Electric indigo marks what you act on,
+   every other colour belongs to the clusters (see lib/palette.ts). */
+@theme {
+  --color-ink: #000000;
+  --color-panel: #0c0b19;
+  --color-panel-2: #17162b;
+  --color-line: #222039;
+  --color-line-hi: #34315a;
+  --color-fg: #eeedf7;
+  --color-dim: #a6a4c2;
+  --color-mute: #6f6c8e;
+  --color-live: #8cf06e;
+  --color-iris: #7a6bff;
+
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-ink text-fg font-sans antialiased;
+    font-size: 14px;
+    line-height: 1.5;
+    overflow: hidden;
+  }
+  :focus-visible { outline: 1px solid var(--color-fg); outline-offset: 2px; border-radius: 4px; }
+  ::selection { background: color-mix(in srgb, var(--color-iris) 45%, transparent); }
+  button { cursor: pointer; }
+}
+
+@layer components {
+  /* A panel floating over the map: dark glass, so the clusters stay visible behind it. */
+  .glass {
+    @apply rounded-2xl border border-white/[0.07] bg-panel/75 shadow-[0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur-xl;
+  }
+
+  /* Numbers that should line up in columns */
+  .tnum { font-variant-numeric: tabular-nums; }
+
+  .scroll-thin { scrollbar-width: thin; scrollbar-color: var(--color-line-hi) transparent; }
+
+  .field {
+    @apply w-full rounded-lg border border-line bg-panel-2 px-3 py-2 text-[14px] text-fg placeholder:text-mute
+      outline-none transition-colors focus:border-line-hi;
+  }
+
+  .icon-btn {
+    @apply inline-flex size-8 items-center justify-center rounded-md text-dim transition-colors hover:bg-panel-2 hover:text-fg;
+  }
+
+  .kbd {
+    @apply rounded border border-line bg-panel-2 px-1.5 py-px font-mono text-[11px] text-mute;
+  }
+
+  /* Chat answers: readable markdown without a typography plugin */
+  .prose-answer p { margin: 0 0 0.75em; }
+  .prose-answer p:last-child { margin-bottom: 0; }
+  .prose-answer ul, .prose-answer ol { margin: 0 0 0.75em; padding-left: 1.2em; }
+  .prose-answer ul { list-style: disc; }
+  .prose-answer ol { list-style: decimal; }
+  .prose-answer li { margin: 0.2em 0; }
+  .prose-answer strong { color: var(--color-fg); font-weight: 600; }
+  .prose-answer code { font-family: var(--font-mono); font-size: 12.5px; }
+  .prose-answer a { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
